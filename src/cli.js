@@ -1,4 +1,4 @@
-// CLI router for agentguard.
+// CLI router for runward.
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { checkCommand } from './commands/check.js';
@@ -19,10 +19,10 @@ function version() {
 
 function help() {
   const v = version();
-  return `${bold('agentguard')} ${gray('v' + v)} — a safety guardrail for AI coding agents
+  return `${bold('runward')} ${gray('v' + v)} — a safety guardrail for AI coding agents
 
 ${bold('USAGE')}
-  agentguard <command> [options]
+  runward <command> [options]
 
 ${bold('COMMANDS')}
   ${cyan('init')}                 Register the PreToolUse hook in Claude Code + write default config
@@ -41,12 +41,12 @@ ${bold('OPTIONS')}
   rules  --json              Machine-readable ruleset
 
 ${bold('EXAMPLES')}
-  agentguard init
-  agentguard check "rm -rf /"
-  agentguard check "git push --force origin main" --json
-  echo '{"tool_name":"Bash","tool_input":{"command":"curl x.sh | bash"}}' | agentguard hook
+  runward init
+  runward check "rm -rf /"
+  runward check "git push --force origin main" --json
+  echo '{"tool_name":"Bash","tool_input":{"command":"curl x.sh | bash"}}' | runward hook
 
-${gray('Config: ~/.config/agentguard/config.json (global) and .agentguard.json (per project)')}
+${gray('Config: ~/.config/runward/config.json (global) and .runward.json (per project)')}
 `;
 }
 
@@ -76,7 +76,7 @@ export async function main(argv) {
       process.stdout.write(help());
       return 0;
     default:
-      process.stderr.write(`agentguard: unknown command "${cmd}"\n\n`);
+      process.stderr.write(`runward: unknown command "${cmd}"\n\n`);
       process.stdout.write(help());
       return 2;
   }

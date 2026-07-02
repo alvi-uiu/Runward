@@ -1,4 +1,4 @@
-// `agentguard rules` — list the active ruleset (defaults + config), grouped by
+// `runward rules` — list the active ruleset (defaults + config), grouped by
 // category. Use --json for machine output.
 import { load } from '../config.js';
 import { bold, red, yellow, gray, cyan, dim } from '../colors.js';
@@ -34,7 +34,7 @@ export function rulesCommand(args) {
   const blocks = rules.filter((r) => r.action === 'block').length;
   const asks = rules.length - blocks;
   process.stdout.write(
-    `${bold('agentguard rules')}  ${gray(`(${rules.length} active — ${blocks} block, ${asks} ask)`)}\n`,
+    `${bold('runward rules')}  ${gray(`(${rules.length} active — ${blocks} block, ${asks} ask)`)}\n`,
   );
   if (sources.length) process.stdout.write(gray(`config: ${sources.join(', ')}\n`));
   process.stdout.write('\n');

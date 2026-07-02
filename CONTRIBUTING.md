@@ -1,10 +1,10 @@
-# Contributing to AgentGuard
+# Contributing to Runward
 
 Thanks for helping make AI coding agents safer to run. Contributions of all sizes are welcome — especially new rules and in-scope bypass reports.
 
 ## Guiding principles
 
-Every change should respect the three things that make AgentGuard useful:
+Every change should respect the three things that make Runward useful:
 
 1. **Seatbelt, not a sandbox.** We catch accidents and honest mistakes. We don't pretend to stop a determined adversary — and we don't add rules that only *look* like security. See [SECURITY.md](SECURITY.md).
 2. **Low false positives.** An annoying guardrail gets uninstalled. A rule that flags common, safe commands (`rm -rf node_modules`, `bash -c 'ls'`) is a bug. When in doubt, prefer `ask` over `block`.
@@ -13,7 +13,7 @@ Every change should respect the three things that make AgentGuard useful:
 ## Development
 
 ```bash
-git clone https://github.com/alvi-uiu/AgentGuard && cd AgentGuard
+git clone https://github.com/alvi-uiu/Runward && cd Runward
 node --test        # run the full suite (engine, hook, trust model, adversarial cases)
 ```
 
@@ -23,7 +23,7 @@ Requires Node ≥ 18. There is no build step.
 
 | Path | Role |
 |---|---|
-| `bin/agentguard.js` | CLI entry point |
+| `bin/runward.js` | CLI entry point |
 | `src/cli.js` | Command router |
 | `src/rules.js` | The default ruleset (most contributions go here) |
 | `src/engine.js` | Segment splitting + evaluation |
@@ -55,7 +55,7 @@ Checklist for a rule PR:
 
 ## Reporting a bypass
 
-If a **plain, non-obfuscated** dangerous command slips through, please open a [bypass report](https://github.com/alvi-uiu/AgentGuard/issues/new?template=bypass_report.md) with the command, the verdict you got, and the verdict you expected. (Obfuscated bypasses are known limitations — see SECURITY.md — but still useful to file.)
+If a **plain, non-obfuscated** dangerous command slips through, please open a [bypass report](https://github.com/alvi-uiu/Runward/issues/new?template=bypass_report.md) with the command, the verdict you got, and the verdict you expected. (Obfuscated bypasses are known limitations — see SECURITY.md — but still useful to file.)
 
 ## Pull requests
 

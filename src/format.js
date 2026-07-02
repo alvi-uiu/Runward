@@ -37,11 +37,11 @@ export function renderVerdict(verdict) {
 
 /** Short reason used inside the hook decision shown to the agent/user. */
 export function hookReason(verdict) {
-  if (!verdict.matched.length) return 'agentguard: allowed';
+  if (!verdict.matched.length) return 'runward: allowed';
   const head = verdict.matched
     .slice(0, 3)
     .map((r) => `• ${r.title} — ${r.explain}`)
     .join('\n');
   const verb = verdict.decision === 'deny' ? 'blocked' : 'flagged';
-  return `agentguard ${verb} this command:\n${head}`;
+  return `runward ${verb} this command:\n${head}`;
 }

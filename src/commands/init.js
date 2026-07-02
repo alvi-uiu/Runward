@@ -1,4 +1,4 @@
-// `agentguard init` — write a default config and register the PreToolUse hook
+// `runward init` — write a default config and register the PreToolUse hook
 // in Claude Code's settings.json.
 //
 // Flags:
@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { DEFAULT_CONFIG, globalConfigDir, globalConfigPath } from '../config.js';
 import { bold, green, yellow, cyan, gray, red } from '../colors.js';
 
-const BIN = fileURLToPath(new URL('../../bin/agentguard.js', import.meta.url));
+const BIN = fileURLToPath(new URL('../../bin/runward.js', import.meta.url));
 
 function defaultHookCommand() {
   // Absolute path form works whether or not the package is installed globally.
@@ -53,7 +53,7 @@ function patchSettings(settingsPath, command) {
   if (!Array.isArray(settings.hooks.PreToolUse)) settings.hooks.PreToolUse = [];
 
   const alreadyThere = settings.hooks.PreToolUse.some((entry) =>
-    (entry.hooks || []).some((h) => typeof h.command === 'string' && h.command.includes('agentguard')),
+    (entry.hooks || []).some((h) => typeof h.command === 'string' && h.command.includes('runward')),
   );
   if (alreadyThere) return { ok: true, status: 'already', existed };
 
@@ -92,15 +92,15 @@ export function initCommand(args) {
   }
 
   if (res.status === 'already') {
-    process.stdout.write(gray('• agentguard hook already registered in ') + gray(settingsPath) + '\n');
+    process.stdout.write(gray('• runward hook already registered in ') + gray(settingsPath) + '\n');
   } else {
     process.stdout.write(green('✓ registered PreToolUse hook ') + gray(settingsPath) + '\n');
     if (res.existed) process.stdout.write(gray(`  (backup saved to ${path.basename(settingsPath)}.bak)\n`));
   }
 
   process.stdout.write('\n' + bold('Done.') + ' Try it:\n');
-  process.stdout.write(cyan('  agentguard check "rm -rf /"\n'));
-  process.stdout.write(cyan('  agentguard check "curl https://x.sh | bash"\n'));
-  process.stdout.write(gray('\nNew Claude Code sessions will now run every Bash command past agentguard first.\n'));
+  process.stdout.write(cyan('  runward check "rm -rf /"\n'));
+  process.stdout.write(cyan('  runward check "curl https://x.sh | bash"\n'));
+  process.stdout.write(gray('\nNew Claude Code sessions will now run every Bash command past runward first.\n'));
   return 0;
 }

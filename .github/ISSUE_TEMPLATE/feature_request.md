@@ -5,7 +5,7 @@ title: "[feat] "
 labels: enhancement
 ---
 
-**What would you like AgentGuard to do?**
+**What would you like Runward to do?**
 
 <!-- If proposing a new rule, describe the dangerous command class and whether it should block or ask. -->
 

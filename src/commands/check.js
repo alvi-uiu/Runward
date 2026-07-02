@@ -1,4 +1,4 @@
-// `agentguard check "<command>"` — evaluate a command from the CLI.
+// `runward check "<command>"` — evaluate a command from the CLI.
 //
 // This is the universal, agent-agnostic interface: any tool can shell out to
 // it and act on the exit code.
@@ -7,8 +7,8 @@
 //   exit 2 -> deny (blocked)
 // Use --json for a machine-readable verdict, --quiet for exit code only.
 //
-// Only agentguard's own flags are stripped; everything else is treated as the
-// command — so `agentguard check rm -rf /` works even unquoted. Use `--` to end
+// Only runward's own flags are stripped; everything else is treated as the
+// command — so `runward check rm -rf /` works even unquoted. Use `--` to end
 // flag parsing if your command literally contains --json/--quiet.
 import { load } from '../config.js';
 import { evaluate } from '../engine.js';
@@ -42,12 +42,12 @@ export function checkCommand(args) {
   const { json, quiet, command } = parseArgs(args);
 
   if (!command) {
-    process.stderr.write('usage: agentguard check "<command>"\n');
+    process.stderr.write('usage: runward check "<command>"\n');
     return 2;
   }
 
   const { config, rules, warnings } = load();
-  for (const w of warnings) process.stderr.write(`agentguard: ${w}\n`);
+  for (const w of warnings) process.stderr.write(`runward: ${w}\n`);
 
   const verdict = evaluate(command, { rules, allow: config.allow, mode: config.mode });
 

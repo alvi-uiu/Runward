@@ -5,10 +5,10 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const BIN = fileURLToPath(new URL('../bin/agentguard.js', import.meta.url));
+const BIN = fileURLToPath(new URL('../bin/runward.js', import.meta.url));
 
 // Use an isolated temp config dir so tests never touch the user's real config.
-const env = { ...process.env, AGENTGUARD_CONFIG: '/tmp/agentguard-test/config.json', NO_COLOR: '1' };
+const env = { ...process.env, RUNWARD_CONFIG: '/tmp/runward-test/config.json', NO_COLOR: '1' };
 
 function hook(payload) {
   const res = spawnSync('node', [BIN, 'hook'], { input: JSON.stringify(payload), encoding: 'utf8', env });
@@ -26,7 +26,7 @@ test('hook denies a dangerous command with the correct schema', () => {
   assert.ok(json, 'expected JSON output');
   assert.equal(json.hookSpecificOutput.hookEventName, 'PreToolUse');
   assert.equal(json.hookSpecificOutput.permissionDecision, 'deny');
-  assert.match(json.hookSpecificOutput.permissionDecisionReason, /agentguard blocked/);
+  assert.match(json.hookSpecificOutput.permissionDecisionReason, /runward blocked/);
 });
 
 test('hook asks on a risky command', () => {

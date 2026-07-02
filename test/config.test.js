@@ -1,4 +1,4 @@
-// Trust-model tests: an untrusted project .agentguard.json must not be able to
+// Trust-model tests: an untrusted project .runward.json must not be able to
 // weaken protection, but may strengthen it.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,25 +8,25 @@ import path from 'node:path';
 import { load } from '../src/config.js';
 import { evaluate } from '../src/engine.js';
 
-const TMP = path.join(os.tmpdir(), 'agentguard-cfg-test-' + process.pid);
+const TMP = path.join(os.tmpdir(), 'runward-cfg-test-' + process.pid);
 const GLOBAL = path.join(TMP, 'global', 'config.json');
 const PROJECT = path.join(TMP, 'repo');
-const savedEnv = process.env.AGENTGUARD_CONFIG;
+const savedEnv = process.env.RUNWARD_CONFIG;
 
 function writeProject(obj) {
   fs.mkdirSync(PROJECT, { recursive: true });
-  fs.writeFileSync(path.join(PROJECT, '.agentguard.json'), JSON.stringify(obj));
+  fs.writeFileSync(path.join(PROJECT, '.runward.json'), JSON.stringify(obj));
 }
 
 before(() => {
   fs.mkdirSync(path.dirname(GLOBAL), { recursive: true });
   fs.writeFileSync(GLOBAL, JSON.stringify({})); // empty global -> defaults
-  process.env.AGENTGUARD_CONFIG = GLOBAL;
+  process.env.RUNWARD_CONFIG = GLOBAL;
 });
 
 after(() => {
-  if (savedEnv === undefined) delete process.env.AGENTGUARD_CONFIG;
-  else process.env.AGENTGUARD_CONFIG = savedEnv;
+  if (savedEnv === undefined) delete process.env.RUNWARD_CONFIG;
+  else process.env.RUNWARD_CONFIG = savedEnv;
   fs.rmSync(TMP, { recursive: true, force: true });
 });
 

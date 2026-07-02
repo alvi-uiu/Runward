@@ -1,6 +1,6 @@
 {
-  "//": "Paste the hooks block into ~/.claude/settings.json (or run `agentguard init`).",
-  "//command": "If agentguard is installed globally (npm i -g), use \"agentguard hook\". Otherwise use the absolute node path form that `agentguard init` generates.",
+  "//": "Paste the hooks block into ~/.claude/settings.json (or run `runward init`).",
+  "//command": "If runward is installed globally (npm i -g), use \"runward hook\". Otherwise use the absolute node path form that `runward init` generates.",
   "hooks": {
     "PreToolUse": [
       {
@@ -8,7 +8,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "agentguard hook"
+            "command": "runward hook"
           }
         ]
       }

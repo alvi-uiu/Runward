@@ -20,14 +20,14 @@ labels: bug
 - Expected:
 - Actual:
 
-**`agentguard doctor` output**
+**`runward doctor` output**
 
 ```
 
 ```
 
 **Environment**
-- AgentGuard version (`agentguard version`):
+- Runward version (`runward version`):
 - Node version (`node -v`):
 - OS:
 - Agent (Claude Code / Codex / other):

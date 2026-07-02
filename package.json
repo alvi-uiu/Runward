@@ -1,14 +1,14 @@
 {
-  "name": "agentguard",
+  "name": "runward",
   "version": "0.1.0",
   "description": "A safety guardrail for AI coding agents. Blocks or flags dangerous shell commands before your agent runs them — with an explanation. Works with Claude Code, Codex, Gemini CLI, or any tool that can call a pre-exec hook.",
   "type": "module",
   "bin": {
-    "agentguard": "bin/agentguard.js"
+    "runward": "bin/runward.js"
   },
   "scripts": {
     "test": "node --test",
-    "check": "node bin/agentguard.js check"
+    "check": "node bin/runward.js check"
   },
   "keywords": [
     "claude-code",
@@ -33,12 +33,12 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/alvi-uiu/AgentGuard.git"
+    "url": "git+https://github.com/alvi-uiu/Runward.git"
   },
   "bugs": {
-    "url": "https://github.com/alvi-uiu/AgentGuard/issues"
+    "url": "https://github.com/alvi-uiu/Runward/issues"
   },
-  "homepage": "https://github.com/alvi-uiu/AgentGuard#readme",
-  "author": "Riasad Alvi",
+  "homepage": "https://github.com/alvi-uiu/Runward#readme",
+  "author": "Runward contributors",
   "license": "MIT"
 }

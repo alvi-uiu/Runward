@@ -2,10 +2,10 @@
 //
 // Config is layered:
 //   1. built-in defaults
-//   2. GLOBAL config  ~/.config/agentguard/config.json  (or $AGENTGUARD_CONFIG) — fully trusted
-//   3. PROJECT config  .agentguard.json (searched from cwd upward) — UNTRUSTED
+//   2. GLOBAL config  ~/.config/runward/config.json  (or $RUNWARD_CONFIG) — fully trusted
+//   3. PROJECT config  .runward.json (searched from cwd upward) — UNTRUSTED
 //
-// Trust model: the project config lives inside the very repository agentguard
+// Trust model: the project config lives inside the very repository runward
 // is meant to protect you from. A hostile repo must not be able to weaken your
 // protection. So an untrusted project config may only *strengthen* rules:
 //   allowed  -> add custom `rules`, strengthen an override to "block", force `mode: enforce`
@@ -24,7 +24,7 @@ export const DEFAULT_CONFIG = {
   mode: 'enforce', // 'enforce' | 'audit'
   failMode: 'open', // 'open' (never break the agent on error) | 'closed'
   log: true, // append verdicts to the audit log
-  trustProject: false, // trust project-level .agentguard.json fully
+  trustProject: false, // trust project-level .runward.json fully
   disabledRules: [], // rule ids to turn off
   overrides: {}, // ruleId -> 'block' | 'ask' | 'off'
   allow: [], // regex strings that force an allow
@@ -32,13 +32,13 @@ export const DEFAULT_CONFIG = {
 };
 
 export function globalConfigDir() {
-  if (process.env.AGENTGUARD_CONFIG) return path.dirname(process.env.AGENTGUARD_CONFIG);
+  if (process.env.RUNWARD_CONFIG) return path.dirname(process.env.RUNWARD_CONFIG);
   const base = process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config');
-  return path.join(base, 'agentguard');
+  return path.join(base, 'runward');
 }
 
 export function globalConfigPath() {
-  return process.env.AGENTGUARD_CONFIG || path.join(globalConfigDir(), 'config.json');
+  return process.env.RUNWARD_CONFIG || path.join(globalConfigDir(), 'config.json');
 }
 
 export function auditLogPath() {
@@ -54,11 +54,11 @@ function readJson(file) {
   }
 }
 
-/** Walk up from `dir` looking for a project-level .agentguard.json. */
+/** Walk up from `dir` looking for a project-level .runward.json. */
 function findProjectConfig(dir) {
   let cur = path.resolve(dir);
   while (true) {
-    const candidate = path.join(cur, '.agentguard.json');
+    const candidate = path.join(cur, '.runward.json');
     if (fs.existsSync(candidate)) return candidate;
     const parent = path.dirname(cur);
     if (parent === cur) return null;
@@ -128,7 +128,7 @@ export function resolveRules(config) {
     try {
       resolved.push(compileConfigRule(raw));
     } catch (err) {
-      process.stderr.write(`agentguard: skipping invalid custom rule: ${err.message}\n`);
+      process.stderr.write(`runward: skipping invalid custom rule: ${err.message}\n`);
     }
   }
   return resolved;

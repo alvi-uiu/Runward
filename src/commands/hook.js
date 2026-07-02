@@ -15,7 +15,7 @@
 //
 // Fail behaviour: by default the hook fails OPEN — a crashing guardrail must
 // never brick the agent. Set failMode:"closed" (global config) or
-// AGENTGUARD_FAILMODE=closed to deny on internal error instead.
+// RUNWARD_FAILMODE=closed to deny on internal error instead.
 import { load } from '../config.js';
 import { evaluate } from '../engine.js';
 import { hookReason } from '../format.js';
@@ -46,7 +46,7 @@ function emit(decision, reason) {
 
 function failClosed(config) {
   if (config) return config.failMode === 'closed';
-  return process.env.AGENTGUARD_FAILMODE === 'closed';
+  return process.env.RUNWARD_FAILMODE === 'closed';
 }
 
 export async function runHook() {
@@ -71,8 +71,8 @@ export async function runHook() {
   try {
     ({ config, rules } = load(payload.cwd || process.cwd()));
   } catch (err) {
-    process.stderr.write(`agentguard: config error: ${err.message}\n`);
-    if (failClosed(null)) emit('deny', 'agentguard failed to load its config and is configured to fail closed.');
+    process.stderr.write(`runward: config error: ${err.message}\n`);
+    if (failClosed(null)) emit('deny', 'runward failed to load its config and is configured to fail closed.');
     return 0;
   }
 
@@ -85,12 +85,12 @@ export async function runHook() {
 
     if (verdict.decision === 'deny') emit('deny', hookReason(verdict));
     else if (verdict.decision === 'ask') emit('ask', hookReason(verdict));
-    else if (verdict.allowlisted) emit('allow', 'agentguard: matched allowlist');
+    else if (verdict.allowlisted) emit('allow', 'runward: matched allowlist');
     // else: stay silent, defer to Claude Code's normal flow
     return 0;
   } catch (err) {
-    process.stderr.write(`agentguard: evaluation error: ${err.message}\n`);
-    if (failClosed(config)) emit('deny', 'agentguard hit an internal error and is configured to fail closed.');
+    process.stderr.write(`runward: evaluation error: ${err.message}\n`);
+    if (failClosed(config)) emit('deny', 'runward hit an internal error and is configured to fail closed.');
     return 0;
   }
 }

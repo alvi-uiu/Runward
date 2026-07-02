@@ -1,6 +1,6 @@
 ---
 name: Bypass report
-about: A dangerous command that AgentGuard should have flagged but didn't
+about: A dangerous command that Runward should have flagged but didn't
 title: "[bypass] "
 labels: bypass
 ---
@@ -22,13 +22,13 @@ reports are PLAIN, non-obfuscated commands that slipped through.
 
 **Is it obfuscated?** (variable/`$IFS`/backslash/base64/etc.) — yes / no
 
-**Output of `agentguard check "<command>" --json`**
+**Output of `runward check "<command>" --json`**
 
 ```json
 
 ```
 
 **Environment**
-- AgentGuard version (`agentguard version`):
+- Runward version (`runward version`):
 - Node version (`node -v`):
 - OS:

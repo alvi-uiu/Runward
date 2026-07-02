@@ -1,4 +1,4 @@
-// Default ruleset for agentguard.
+// Default ruleset for runward.
 //
 // A Rule flags a class of dangerous shell command. Each rule declares an
 // `action` (what should happen when it matches) and a `match(segment)`
@@ -194,9 +194,9 @@ export const DEFAULT_RULES = [
     id: 'opaque-interpreter',
     category: 'exec',
     action: 'ask',
-    title: 'Inline code in a language agentguard can’t inspect',
+    title: 'Inline code in a language runward can’t inspect',
     explain:
-      'Runs arbitrary code via a language interpreter’s eval flag (python -c, node -e, perl -e, ruby -e, php -r). agentguard cannot see what the code does — confirm the intent.',
+      'Runs arbitrary code via a language interpreter’s eval flag (python -c, node -e, perl -e, ruby -e, php -r). runward cannot see what the code does — confirm the intent.',
     match(seg) {
       return /\b(?:python[0-9.]*|node|deno|bun|perl|ruby|php|Rscript)\b[^|;&]*?\s(?:-c|-e|-r|--eval|--exec)\b/i.test(
         seg,
@@ -392,7 +392,7 @@ export function compileConfigRule(raw) {
     category: raw.category || 'custom',
     action,
     title: raw.title || raw.id,
-    explain: raw.explain || 'Matched a custom rule from your agentguard config.',
+    explain: raw.explain || 'Matched a custom rule from your runward config.',
     custom: true,
     source: raw.pattern,
     match: (seg) => re.test(seg),

@@ -1,4 +1,4 @@
-// `agentguard doctor` — verify the guardrail is actually wired up and working.
+// `runward doctor` — verify the guardrail is actually wired up and working.
 //
 // The most dangerous failure for a safety tool is being silently disabled
 // (e.g. the hook command runs `node` but `node` isn't on PATH in the shell
@@ -14,7 +14,7 @@ import { evaluate } from '../engine.js';
 import { bold, green, red, yellow, gray, cyan } from '../colors.js';
 
 const DANGEROUS_PAYLOAD = {
-  session_id: 'agentguard-doctor',
+  session_id: 'runward-doctor',
   hook_event_name: 'PreToolUse',
   tool_name: 'Bash',
   tool_input: { command: 'rm -rf /' },
@@ -41,7 +41,7 @@ function findHookCommands() {
     const pre = json?.hooks?.PreToolUse || [];
     for (const entry of pre) {
       for (const h of entry.hooks || []) {
-        if (typeof h.command === 'string' && h.command.includes('agentguard')) {
+        if (typeof h.command === 'string' && h.command.includes('runward')) {
           found.push({ label, file, command: h.command });
         }
       }
@@ -82,7 +82,7 @@ export function doctorCommand() {
     problems++;
   };
 
-  process.stdout.write(bold('agentguard doctor\n\n'));
+  process.stdout.write(bold('runward doctor\n\n'));
 
   // 1. Config
   process.stdout.write(bold('Config\n'));
@@ -123,7 +123,7 @@ export function doctorCommand() {
   process.stdout.write('\n' + bold('Claude Code hook\n'));
   const hooks = findHookCommands();
   if (hooks.length === 0) {
-    warn('no agentguard hook found in settings.json — run `agentguard init`');
+    warn('no runward hook found in settings.json — run `runward init`');
   }
   for (const h of hooks) {
     if (h.error) {
@@ -139,7 +139,7 @@ export function doctorCommand() {
   // Verdict
   process.stdout.write('\n');
   if (problems === 0) {
-    process.stdout.write(green(bold('Healthy — agentguard is active and blocking dangerous commands.\n')));
+    process.stdout.write(green(bold('Healthy — runward is active and blocking dangerous commands.\n')));
     return 0;
   }
   process.stdout.write(red(bold(`${problems} problem(s) found.`)) + ' See above.\n');
