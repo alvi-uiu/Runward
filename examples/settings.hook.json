@@ -1,0 +1,17 @@
+{
+  "//": "Paste the hooks block into ~/.claude/settings.json (or run `agentguard init`).",
+  "//command": "If agentguard is installed globally (npm i -g), use \"agentguard hook\". Otherwise use the absolute node path form that `agentguard init` generates.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "agentguard hook"
+          }
+        ]
+      }
+    ]
+  }
+}

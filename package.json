@@ -1,0 +1,44 @@
+{
+  "name": "agentguard",
+  "version": "0.1.0",
+  "description": "A safety guardrail for AI coding agents. Blocks or flags dangerous shell commands before your agent runs them — with an explanation. Works with Claude Code, Codex, Gemini CLI, or any tool that can call a pre-exec hook.",
+  "type": "module",
+  "bin": {
+    "agentguard": "bin/agentguard.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node bin/agentguard.js check"
+  },
+  "keywords": [
+    "claude-code",
+    "ai-agent",
+    "security",
+    "guardrail",
+    "hook",
+    "safety",
+    "cli",
+    "firewall",
+    "codex",
+    "gemini-cli"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alvi-uiu/AgentGuard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/alvi-uiu/AgentGuard/issues"
+  },
+  "homepage": "https://github.com/alvi-uiu/AgentGuard#readme",
+  "author": "Riasad Alvi",
+  "license": "MIT"
+}
